@@ -3,285 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark light">
 <title>Sudhanva Srisha — Portfolio</title>
+<meta name="description" content="Sudhanva Srisha, Industrial Engineering and Management student at RV College of Engineering.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♾️</text></svg>">
-
-<meta name="description" content="Sudhanva Srisha — Pre-Final Year Industrial Engineering & Management student at RV College of Engineering. CAD design, automation, Industry 4.0.">
-<meta name="author" content="Sudhanva Srisha">
-
-<meta property="og:title" content="Sudhanva Srisha — Portfolio">
-<meta property="og:description" content="Pre-Final Year Industrial Engineering & Management student at RV College of Engineering.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bondx21.github.io">
-<meta property="og:image" content="https://bondx21.github.io/photo.jpg">
-
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="css/main.css">
-
-<!-- Import map for Three.js module specifiers -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #16181d;
+    --muted: #5d636f;
+    --rule: #e4e6ea;
+    --accent: #1f4fd8;
+    --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
-}
-</script>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-<!-- GSAP + ScrollTrigger (pinned, CDN) -->
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
 
-<!-- Lenis smooth scroll (pinned, CDN) -->
-<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  /* Top bar */
+  header.bar { padding: 1.5rem 0; }
+  header.bar .wrap { display: flex; justify-content: space-between; align-items: baseline; }
+  header.bar strong { font-weight: 700; }
+  header.bar nav { display: flex; gap: 1.5rem; }
+  header.bar nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  header.bar nav a:hover { color: var(--ink); }
 
-<!-- Content (single source of truth) -->
-<script defer src="js/data.js"></script>
-<!-- Modules -->
-<script type="module" defer src="js/main.js"></script>
+  /* Hero */
+  .hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem); }
+  .hero h1 {
+    font-size: clamp(3.4rem, 13vw, 9.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+  .dim {
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 2rem;
+    color: var(--accent);
+    font-size: 0.95rem; font-weight: 500;
+  }
+  .dim::before, .dim::after {
+    content: ""; flex: 1; height: 11px;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  }
+  .dim::before { border-left: 1px solid currentColor; }
+  .dim::after  { border-right: 1px solid currentColor; }
+  .dim span { text-align: center; max-width: 24rem; }
+  .lede { margin-top: 2.5rem; max-width: 38rem; font-size: 1.25rem; line-height: 1.55; }
+
+  /* Sections */
+  .row {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 2rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .row > h2 {
+    font-size: 1rem; font-weight: 700;
+    position: sticky; top: 1.5rem; align-self: start;
+  }
+  .body { max-width: 40rem; }
+  .body p + p { margin-top: 1.1rem; }
+  .muted { color: var(--muted); }
+
+  .skills { margin-top: 1.75rem; }
+  .skills h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+
+  /* Experience */
+  .job-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .job-head h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+  .job-head time { color: var(--muted); }
+  .job .org { color: var(--accent); font-weight: 500; }
+  .job ul { margin-top: 1rem; padding-left: 1.1rem; color: var(--muted); }
+  .job li { margin-top: 0.2rem; }
+
+  /* Interests */
+  dl.interests div { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  dl.interests div:first-child { padding-top: 0; }
+  dl.interests div:last-child { border-bottom: 0; padding-bottom: 0; }
+  dt { font-weight: 700; font-size: 1.1rem; }
+  dd { color: var(--muted); margin-top: 0.15rem; }
+
+  /* Contact */
+  .links { list-style: none; }
+  .links li { border-bottom: 1px solid var(--rule); }
+  .links li:first-child { border-top: 1px solid var(--rule); }
+  .links a {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 1rem 0; text-decoration: none; font-weight: 500;
+    transition: color .15s, padding-left .15s;
+  }
+  .links a span { color: var(--muted); font-weight: 400; overflow-wrap: anywhere; text-align: right; }
+  .links a:hover { color: var(--accent); padding-left: 0.5rem; }
+
+  footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+
+  /* One orchestrated moment: the dimension line draws in on load */
+  @media (prefers-reduced-motion: no-preference) {
+    .dim { animation: draw 1s cubic-bezier(.2,.7,.2,1) both; transform-origin: left; }
+    @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr; gap: 1rem; padding: 2.25rem 0; }
+    .row > h2 { position: static; }
+    header.bar nav { gap: 1rem; }
+    .lede { font-size: 1.125rem; }
+  }
+
+  /* Dark theme */
+  html[data-theme="dark"] {
+    --paper: #101216;
+    --ink: #eceef2;
+    --muted: #a0a7b3;
+    --rule: #272b33;
+    --accent: #7b9cff;
+    color-scheme: dark;
+  }
+  body { transition: background-color .25s, color .25s; }
+
+  .theme-toggle {
+    font: inherit; font-size: 0.95rem; color: var(--muted);
+    background: none; border: 1px solid var(--rule); border-radius: 999px;
+    padding: 0.15rem 0.8rem; cursor: pointer;
+  }
+  .theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .typed-line { margin-top: 1.5rem; font-size: 1.25rem; font-weight: 500; min-height: 1.9rem; }
+  .typed-line .word { color: var(--accent); }
+  .typed-line .caret {
+    display: inline-block; width: 2px; height: 1.1em; margin-left: 2px;
+    background: var(--accent); vertical-align: text-bottom;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .typed-line .caret { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  }
+
+  .btn {
+    display: inline-block; margin-top: 2rem;
+    padding: 0.75rem 1.4rem; border-radius: 6px;
+    background: var(--accent); color: var(--paper);
+    font-weight: 700; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: none; color: var(--ink); border: 1px solid var(--rule); margin-top: 0; }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
+
+  .photo { width: 10rem; height: 12.5rem; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 1.75rem; background: var(--rule); }
+
+  .video { margin-top: 1.5rem; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--rule); }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+</style>
 </head>
 <body>
 
-<a href="#content" class="skip-link">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <strong>Sudhanva Srisha</strong>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#interests">Interests</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">Dark</button>
+    </nav>
+  </div>
+</header>
 
-<!-- Preloader -->
-<div id="preloader">
-  <div class="preloader-core">
-    <div class="preloader-ring"></div>
-    <svg class="preloader-svg" viewBox="0 0 200 200">
-      <path d="M 100 30 Q 130 30 150 60 Q 170 90 170 120 Q 170 150 140 170 Q 110 190 70 170 Q 30 150 30 120 Q 30 120 30 120 Q 30 90 50 60 Q 70 30 100 30" />
-    </svg>
-    <div class="preloader-text">
-      <div class="preloader-name">Drafting <span class="accent">Sudhanva Srisha</span></div>
-      <div class="preloader-progress">Loading <span class="num" id="preload-num">0</span>%</div>
-      <div class="preloader-bar"><div class="preloader-bar-fill" id="preload-bar"></div></div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Sudhanva<br>Srisha</h1>
+      <div class="dim"><span>Industrial Engineering and Management, RV College of Engineering</span></div>
+      <p class="lede">I'm an undergraduate engineer who likes CAD design, automation and Industry 4.0, and I'm looking to turn that into solutions that work in real factories and businesses.</p>
+      <p class="typed-line" aria-live="off">Right now I'm exploring <span class="word" id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      <a class="btn" href="resume.pdf" download>Download resume</a>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- Nav -->
-<nav class="nav" id="nav">
-  <a href="#" class="brand" aria-label="Home"><b>~/</b>sudhanva</a>
-
-  <ul class="nav-menu" id="nav-menu">
-    <li><a href="#hero">home</a></li>
-    <li><a href="#about">about</a></li>
-    <li><a href="#experience">experience</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#model">3d model</a></li>
-    <li><a href="#youtube">youtube</a></li>
-    <li><a href="#contact">contact</a></li>
-  </ul>
-
-  <div class="nav-actions">
-    <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark/light theme" title="Toggle theme">♾</button>
-    <button class="icon-btn" id="cmd-open" aria-label="Open command palette" title="Command palette (Cmd+K)">›_</button>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-
-<div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
-<div class="nav-drawer" id="nav-drawer">
-  <button class="drawer-close" id="drawer-close" aria-label="Close menu">✕</button>
-  <ul class="drawer-links" id="drawer-links"></ul>
-  <div class="drawer-cta">
-    <a href="mailto:Sudhanvasrisha007@gmail.com" class="btn btn-primary" style="width:100%; justify-content:center;">Get in touch</a>
-  </div>
-</div>
-
-<!-- Scroll progress -->
-<div class="scroll-progress" id="scroll-progress"></div>
-
-<main id="content">
-
-<!-- Hero -->
-<section id="hero" class="reveal reveal-delay-1">
-  <div class="hero-wrap">
-    <canvas id="hero-canvas" aria-label="Interactive gear train visualization" role="img" aria-label="Procedural gear train"></canvas>
-    <div class="hero-dim">
-      <div class="dim-line"><div class="dim-end"></div><div class="dim-label">x-axis</div></div>
-      <div class="dim-line dim-right"><div class="dim-end"></div><div class="dim-label">y-axis</div></div>
-    </div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">Hi there, I’m</div>
-      <h1>
-        <span class="name">Sudhanva</span> <span class="accent-name">Srisha</span>
-      </h1>
-      <span class="hero-role">Industrial Engineering &amp; Management · RV College of Engineering</span>
-      <p class="hero-desc">
-        A Junior Engineer in Mechanical Engineering and a student of Industrial Engineering &amp; Management. Interests: business, CAD design, automation and Industry 4.0. Eager to apply these skills to build innovative solutions.
-      </p>
-      <div class="hero-actions">
-        <a href="#about" class="btn btn-primary">Learn about me</a>
-        <a href="mailto:Sudhanvasrisha007@gmail.com" class="btn btn-ghost">Get in touch</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-num">IEM</div>
-          <div class="stat-label">Undergraduate degree</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">RVCE</div>
-          <div class="stat-label">Bengaluru</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">4.0</div>
-          <div class="stat-label">Industry focus</div>
+  <div class="wrap">
+    <section class="row" id="about">
+      <h2>About</h2>
+      <div class="body">
+        <img class="photo" src="photo.jpg" alt="Portrait of Sudhanva Srisha" onerror="this.style.display='none'">
+        <p>I'm a Junior Engineer in Mechanical Engineering and a student of Industrial Engineering and Management. My interests lie in business, CAD design, automation and Industry 4.0, and I'm eager to apply my skills to develop innovative solutions.</p>
+        <p>I enjoy meeting professionals, learning from their experience and sharing my own. If you're working on something in engineering, let's talk.</p>
+        <div class="skills">
+          <h3>Skills</h3>
+          <p class="muted">AutoCAD, CAD design, Tally ERP, digital printing and plotters, computer hardware assembly, software installation and troubleshooting, automation, Industry 4.0.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<div class="grid-bg" aria-hidden="true"></div>
-
-<!-- About -->
-<section id="about" class="reveal reveal-delay-2">
-  <div class="section-head">
-    <div class="section-label">about</div>
-    <h2>Engineering meets innovation</h2>
-    <p class="sub">I’m an undergraduate student pursuing Industrial Engineering &amp; Management at RV College of Engineering, Bengaluru, with a foundation in Mechanical Engineering.</p>
-  </div>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I’m Sudhanva Srisha — a Junior Engineer in Mechanical Engineering and a student of Industrial Engineering &amp; Management. My interests lie in business, CAD design, automation, and Industry 4.0.</p>
-      <p>I’m eager to apply these skills to build innovative solutions, and to network with professionals who push the engineering landscape forward.</p>
-    </div>
-    <div>
-      <div class="photo-wrap">
-        <img id="profile-photo" src="photo.jpg" alt="Sudhanva Srisha — Industrial Engineering student" loading="lazy" onerror="this.style.display='none';document.getElementById('photo-missing').style.display='flex';">
-        <div class="photo-overlay">
-          <div class="photo-name"><b>Sudhanva</b> Srisha</div>
+    <section class="row" id="experience">
+      <h2>Experience</h2>
+      <div class="body job">
+        <div class="job-head">
+          <h3>Student Intern</h3>
+          <time>Dec 2024 to Mar 2025</time>
         </div>
-        <div id="photo-missing" class="photo-missing" style="display:none;">
-          <span style="font-size:28px;">📷</span>
-          <div style="margin-top:0.5rem;">Add photo.jpg to show your portrait</div>
-        </div>
+        <div class="org">Rao's Enterprises</div>
+        <ul>
+          <li>Digital printing and plotters</li>
+          <li>AutoCAD</li>
+          <li>Computer hardware assembly</li>
+          <li>Software installation and troubleshooting</li>
+          <li>Tally ERP</li>
+        </ul>
       </div>
-      <div class="marquee-wrap">
-        <div class="marquee-line" id="skills-marquee"></div>
+    </section>
+
+    <section class="row" id="interests">
+      <h2>Interests</h2>
+      <dl class="body interests">
+        <div><dt>Industry 4.0</dt><dd>Smart manufacturing and connected, data-driven factories.</dd></div>
+        <div><dt>CAD design</dt><dd>Precise engineering drawings and models.</dd></div>
+        <div><dt>Automation</dt><dd>Systems that cut manual effort and raise efficiency.</dd></div>
+        <div><dt>Business and management</dt><dd>How engineering decisions turn into business results.</dd></div>
+      </dl>
+    </section>
+
+    <section class="row" id="youtube">
+      <h2>YouTube</h2>
+      <div class="body">
+        <p>I post videos on my channel, BondYJ21.</p>
+        <div class="video" id="videoBox" hidden></div>
+        <p style="margin-top:1.25rem"><a class="btn ghost" href="https://www.youtube.com/@BondYJ21" target="_blank" rel="noopener">Visit the channel</a></p>
       </div>
-      <div style="margin-top:1.5rem;">
-        <div class="section-label" style="margin-bottom:0.75rem;">Certifications</div>
-        <div id="certs-list"></div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- Experience + Skills (horizontal scroll + dashboard) -->
-<section id="experience" class="reveal reveal-delay-3">
-  <div class="section-head">
-    <div class="section-label">experience</div>
-    <h2>Where I’ve worked</h2>
+    <section class="row" id="contact">
+      <h2>Contact</h2>
+      <ul class="body links">
+        <li><a href="mailto:Sudhanvasrisha007@gmail.com">Email <span>Sudhanvasrisha007@gmail.com</span></a></li>
+        <li><a href="https://www.linkedin.com/in/sudhanva-srisha" target="_blank" rel="noopener">LinkedIn <span>sudhanva-srisha</span></a></li>
+        <li><a href="https://github.com/Bondx21" target="_blank" rel="noopener">GitHub <span>Bondx21</span></a></li>
+        <li><a href="https://www.youtube.com/@BondYJ21" target="_blank" rel="noopener">YouTube <span>@BondYJ21</span></a></li>
+      </ul>
+    </section>
   </div>
-
-  <div class="exp-scroll-wrap" id="exp-scroll" aria-label="Experience timeline">
-    <div class="exp-track" id="exp-track"></div>
-  </div>
-
-  <div class="dashboard" id="factory-dashboard" aria-label="Industry 4.0 factory dashboard">
-    <!-- populated by JS -->
-  </div>
-</section>
-
-<!-- Projects -->
-<section id="projects" class="reveal">
-  <div class="section-head">
-    <div class="section-label">projects</div>
-    <h2>Work in progress</h2>
-    <p class="sub">Projects are driven by js/data.js — add real entries there. Shipped below are three clearly labeled “coming soon” placeholders.</p>
-  </div>
-  <div class="projects-grid" id="projects-grid"></div>
-</section>
-
-<!-- 3D model -->
-<section id="model" class="reveal">
-  <div class="section-head">
-    <div class="section-label">3d model</div>
-    <h2>Interactive model</h2>
-    <p class="sub">Rotate and zoom the procedural assembly (drag to rotate, scroll to zoom). Replace with model.glb in the repo root to load your own file.</p>
-  </div>
-  <div class="model-wrap" id="model-wrap" aria-label="Interactive 3D model" role="region" aria-label="Procedural 3D assembly">
-    <canvas id="model-canvas"></canvas>
-  </div>
-  <div class="model-hints">
-    <span>Drag · rotate</span>
-    <span>Scroll · zoom</span>
-    <span>model.glb · supported</span>
-  </div>
-</section>
-
-<!-- YouTube -->
-<section id="youtube" class="reveal">
-  <div class="section-head">
-    <div class="section-label">youtube</div>
-    <h2>Channel</h2>
-  </div>
-  <div class="youtube-wrap">
-    <div class="youtube-card">
-      <div class="youtube-title">BondYJ21</div>
-      <p class="youtube-desc">Engineering, CAD, automation and Industry 4.0 content. Subscribe for build videos and tutorials.</p>
-      <a href="https://www.youtube.com/@BondYJ21" target="_blank" class="youtube-link">Visit channel →</a>
-    </div>
-    <div class="youtube-embed-slot" id="youtube-embed" aria-label="YouTube embed slot">
-      <div class="empty">Add VIDEO_IDS in js/data.js to embed a video</div>
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="reveal">
-  <div class="section-head">
-    <div class="section-label">contact</div>
-    <h2>Get in touch</h2>
-    <p class="sub">Open to internship opportunities, collaborations, and new connections.</p>
-  </div>
-  <div class="contact-wrap">
-    <div class="contact-form">
-      <div class="form-group">
-        <label class="form-label" for="contact-email">Email address</label>
-        <input type="email" id="contact-email" class="form-input" placeholder="you@example.com" aria-label="Your email">
-        <button class="btn-copy" id="copy-email" aria-label="Copy my email to clipboard">Copy my email</button>
-      </div>
-      <p style="color:var(--ink-soft); font-size:13px; margin-top:0.5rem;">
-        Click below to open your mail client (no backend — mailto fallback).
-      </p>
-      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
-        <a href="mailto:Sudhanvasrisha007@gmail.com?subject=Portfolio%20inquiry" class="btn btn-primary">Say hello →</a>
-        <a href="resume.pdf" class="btn btn-ghost" id="resume-download" download>Download resume →</a>
-      </div>
-    </div>
-
-    <div class="social-links">
-      <a href="https://github.com/Bondx21" target="_blank" class="social-link" aria-label="GitHub" title="GitHub">⌘</a>
-      <a href="https://www.linkedin.com/in/sudhanva-srisha" target="_blank" class="social-link" aria-label="LinkedIn" title="LinkedIn">in</a>
-      <a href="https://www.youtube.com/@BondYJ21" target="_blank" class="social-link" aria-label="YouTube" title="YouTube">▶</a>
-      <a href="mailto:Sudhanvasrisha007@gmail.com" class="social-link" aria-label="Email" title="Email">✉</a>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
-  <span>Designed &amp; Built with ♾ · Sudhanva Srisha · 2026</span>
+  <div class="wrap">© 2025 Sudhanva Srisha</div>
 </footer>
 
-<!-- Custom cursor spotlight -->
-<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+<script>
+  // Dark / light toggle
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  function syncToggle() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    toggle.textContent = dark ? 'Light' : 'Dark';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  toggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncToggle();
+  });
+  syncToggle();
 
-<!-- Command palette -->
-<div class="cmd-backdrop" id="cmd-backdrop"></div>
-<div class="command-palette" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette">
-  <input type="text" class="cmd-search" id="cmd-search" placeholder="Jump to section…" autocomplete="off">
-  <div class="cmd-results" id="cmd-results"></div>
-  <div class="cmd-hint">⌘K · open palette &nbsp;|&nbsp; ♾ · toggle theme</div>
-</div>
+  // Typing effect
+  var words = ['CAD design', 'automation', 'Industry 4.0', 'smart manufacturing'];
+  var el = document.getElementById('typed');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = words[0];
+  } else {
+    var w = 0, c = 0, deleting = false;
+    (function tick() {
+      var word = words[w];
+      el.textContent = word.slice(0, c);
+      var delay = deleting ? 40 : 90;
+      if (!deleting && c === word.length) { deleting = true; delay = 1400; }
+      else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+      else { c += deleting ? -1 : 1; }
+      setTimeout(tick, delay);
+    })();
+  }
 
+  // YouTube video: paste a video ID (the part after v= in the link) to show an embedded video
+  var VIDEO_ID = '';
+  if (VIDEO_ID) {
+    var box = document.getElementById('videoBox');
+    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + VIDEO_ID + '" title="YouTube video" allowfullscreen loading="lazy"></iframe>';
+    box.hidden = false;
+  }
+</script>
 </body>
 </html>
