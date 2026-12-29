@@ -1,6 +1,6 @@
-# Sudhanva Srishna — Portfolio
+# Sudhanva Srisha — Portfolio
 
-A responsive, single-page portfolio introducing Sudhanva Srishna and his interests in engineering, technology, and industrial innovation.
+A responsive, single-page portfolio introducing Sudhanva Srisha and his interests in engineering, technology, and industrial innovation.
 
 ## Sections
 
